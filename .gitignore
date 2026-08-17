@@ -1,0 +1,20 @@
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
