@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "One row per unique customer with lifetime metrics"
+    columns:
+      - name: customer_key
+        description: "Primary key of the dimension"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        data_tests:
+          - not_null
+
+  - name: dim_products
+    description: "One row per unique product with performance metrics"
+    columns:
+      - name: product_key
+        description: "Primary key of the dimension (SKU)"
+        data_tests:
+          - unique
+          - not_null
+      - name: product_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Furniture', 'Stationery', 'Grocery']
+
+  - name: fct_sales_orders
+    description: "Fact table: one row per sales order line"
+    columns:
+      - name: order_key
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_key
+        description: "Foreign key to dim_customers"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_key
+      - name: product_key
+        description: "Foreign key to dim_products"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_key
+      - name: sales_region
+        data_tests:
+          - - accepted_values:
+                  arguments:
+                      values: ['Electronics', 'Furniture', 'Stationery', 'Grocery']
+              accepted_values:
+                   arguments:
+                       values: ['APAC', 'EMEA', 'AMER', 'LATAM', 'UNKNOWN']

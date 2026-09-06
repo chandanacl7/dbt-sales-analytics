@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw tables loaded by the Airflow ETL pipeline"
+    database: sales
+    schema: public
+    tables:
+      - name: sales_orders
+        description: "One row per sales order, upserted daily by Airflow"
+        columns:
+          - name: order_id
+            description: "Business key. Must be unique and never null."
+            data_tests:
+              - unique
+              - not_null
+          - name: order_date
+            description: "Date the order was placed"
+            data_tests:
+              - not_null
+          - name: customer_id
+            data_tests:
+              - not_null
+          - name: quantity
+            data_tests:
+              - not_null
+          - name: unit_price
+            data_tests:
+              - not_null
